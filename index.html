@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一千五百公里的信笺</title>
+    
+    <!-- 引入核心库 -->
+    <script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;400;600;900&family=Zhi+Mang+Xing&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #fcfaf7;
+            --text-color: #3d3d3d;
+            --accent: #8b4513;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Noto Serif SC', serif;
+            transition: background-color 1s ease;
+        }
+
+        .handwriting { font-family: 'Zhi Mang Xing', cursive; }
+
+        /* 每一章的容器 */
+        .story-section { position: relative; min-height: 100vh; width: 100%; overflow: hidden; }
+
+        /* 照片装饰 */
+        .memory-photo {
+            background: #fff;
+            padding: 10px 10px 45px 10px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+            position: absolute;
+            transform: rotate(var(--rotate));
+        }
+
+        /* 渐进式文字显影 */
+        .stagger-text { opacity: 0; transform: translateY(30px); }
+
+        /* 横向滚动的容器 */
+        .horizontal-scroll-wrapper { display: flex; width: 400vw; height: 100vh; }
+
+        /* 背景噪点层 */
+        .grain {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.04; pointer-events: none; z-index: 999;
+        }
+
+        /* 进度条 */
+        .progress-bar {
+            position: fixed; top: 0; left: 0; height: 3px; background: var(--accent);
+            z-index: 1000; width: 0%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grain"></div>
+    <div class="progress-bar"></div>
+
+    <main>
+        <!-- 【序幕：地图拉伸】 -->
+        <section class="h-[200vh] flex flex-col items-center justify-center relative">
+            <div class="sticky top-0 h-screen w-full flex flex-col items-center justify-center text-center px-6">
+                <h1 class="text-7xl md:text-9xl handwriting mb-8 opacity-0" id="hero-title">拾光之旅</h1>
+                <div class="flex items-center space-x-12 opacity-0" id="hero-meta">
+                    <span class="text-sm tracking-[0.5em]">NANCHANG</span>
+                    <div class="w-24 h-[1px] bg-stone-400"></div>
+                    <span class="text-sm tracking-[0.5em]">WEIHAI</span>
+                </div>
+                <p class="mt-24 text-stone-400 animate-bounce">↓ 向下开启回忆</p>
+            </div>
+        </section>
+
+        <!-- 【第一章：南昌校园 - 垂直流叙事】 -->
+        <section class="story-section py-32 bg-stone-100">
+            <div class="max-w-6xl mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-24 items-center">
+                    <div class="space-y-12">
+                        <div class="stagger-text">
+                            <h2 class="text-4xl font-black mb-4">南昌 · 红砖与樟树</h2>
+                            <p class="text-stone-500 italic">28.68° N, 115.85° E</p>
+                        </div>
+                        <p class="stagger-text text-lg leading-loose">
+                            故事是从那一堵爬满碧绿的爬山虎的墙开始的。南昌的空气总是带着一种潮湿的热度，混合着校园里樟树叶被踩碎后的清香。
+                        </p>
+                        <p class="stagger-text text-lg leading-loose">
+                            教室的四楼的窗外，总能看到远方朦胧的轮廓。我们在泛黄的草稿纸上写下的不仅是公式，还有那些没敢说出口的期待。
+                        </p>
+                    </div>
+                    <div class="relative h-[600px]">
+                        <!-- 动态照片墙 -->
+                        <div class="memory-photo w-64 h-80 top-10 left-10" style="--rotate: -5deg">
+                            <img src="https://res.klook.com/image/upload/fl_lossy.progressive,q_60/Mobile/City/duchihf3uknb0tudw67b.jpg" class="w-full h-full object-cover grayscale-[0.2]">
+                        </div>
+                        <div class="memory-photo w-64 h-80 bottom-10 right-0" style="--rotate: 3deg">
+                            <img src="https://flight-feed.qunarzz.com/as3/180/image/poi_vishnu/d187f71a-1898-437a-a810-aa32067d898a.jpg" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 【第二章：1500KM 的距离 - 横向视差叙事】 -->
+        <section class="h-[400vh]" id="horizontal-section">
+            <div class="sticky top-0 h-screen overflow-hidden">
+                <div class="horizontal-scroll-wrapper">
+                    <!-- 场景2-1：车票 -->
+                    <div class="w-screen h-full flex flex-col items-center justify-center p-20">
+                        <h3 class="text-8xl handwriting opacity-10 absolute left-20 top-20">DISTANCE</h3>
+                        <div class="flex flex-col md:flex-row items-center gap-20">
+                            <div class="text-left max-w-lg">
+                                <p class="text-2xl mb-8">1500公里的路程，<br>是 547,500 块枕木的起伏。</p>
+                                <p class="text-stone-500 italic">“每一次车轮撞击轨道的缝隙，心跳就快了一个频率。”</p>
+                            </div>
+                            <div class="w-80 h-40 bg-white shadow-xl border-dashed border-2 border-stone-200 flex flex-col p-4">
+                                <div class="flex justify-between text-xs opacity-50"><span>NC NANCHANG</span><span>WH WEIHAI</span></div>
+                                <div class="flex-grow flex items-center justify-around font-mono text-3xl"><span>NCW</span><span class="text-sm">>>></span><span>WHI</span></div>
+                                <div class="text-[10px] opacity-40">TICKET NO. 20220520-1314</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 场景2-2：凌晨通话 -->
+                    <div class="w-screen h-full flex items-center justify-center bg-stone-900 text-stone-100">
+                        <div class="text-center">
+                            <p class="text-6xl handwriting mb-8">AM 03:00</p>
+                            <p class="max-w-md text-stone-400">
+                                屏幕微弱的光照亮了黑暗。
+                                听着彼此平稳的呼吸声，仿佛那 1500 公里的山川河流，在那一刻都消失不见了。
+                            </p>
+                        </div>
+                    </div>
+                    <!-- 场景2-3：铁轨视差 -->
+                    <div class="w-screen h-full relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&q=80&w=1200')] bg-cover bg-center grayscale opacity-30"></div>
+                        <div class="relative z-10 h-full flex items-center justify-center">
+                            <div class="text-center">
+                                <p class="text-4xl italic">越过层层隧道，去见那个想见的人。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 场景2-4：终点 -->
+                    <div class="w-screen h-full flex items-center justify-center bg-stone-200">
+                        <div class="text-center">
+                            <h4 class="text-2xl tracking-widest">即将抵达：北纬37.5°</h4>
+                            <div class="mt-8 animate-ping w-4 h-4 bg-blue-500 rounded-full mx-auto"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 【第三章：威海之夏 - 全景大图叙事】 -->
+        <section class="story-section min-h-[300vh] bg-white">
+            <div class="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">
+                <div id="weihai-bg" class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1544273677-2429bc3f8a60?auto=format&fit=crop&q=80&w=1200')] bg-cover bg-center scale-110"></div>
+                <div class="relative z-10 bg-white/80 backdrop-blur-md p-12 max-w-2xl text-center">
+                    <h2 class="text-5xl font-bold mb-6 text-sky-900">威海 · 蔚蓝的句点</h2>
+                    <p class="leading-loose text-lg">
+                        当第一缕带着咸味的海风吹过火炬八街，所有的疲惫都被瞬间治愈。
+                        威海的海，是那种透明到可以倒映出所有愿望的蓝。
+                    </p>
+                    <p class="mt-8 italic text-stone-500">“我们在海边跑着，直到影子没入浪花里。”</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 【第四章：碎梦与鲜花 - 悬浮卡片叙事】 -->
+        <section class="py-32 px-6">
+            <div class="max-w-4xl mx-auto space-y-32">
+                <!-- 每一段都是一个独立的“记忆片段” -->
+                <div class="flex flex-col md:flex-row items-center gap-12 fragment">
+                    <div class="w-64 h-64 bg-stone-200 rounded-full overflow-hidden flex-shrink-0">
+                        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h4 class="text-2xl font-bold mb-4">那一束白色的花</h4>
+                        <p class="text-stone-600 leading-relaxed italic">
+                            爱情在站台出口捧着那束花，花瓣有些被风吹皱了。
+
+                            那一刻我才明白，最昂贵的不是鲜花，是这 1500 公里从未缺席的奔赴。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row-reverse items-center gap-12 fragment text-right">
+                    <div class="w-64 h-64 bg-stone-200 rounded-full overflow-hidden flex-shrink-0">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=400" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h4 class="text-2xl font-bold mb-4">海浪声中的晚餐</h4>
+                        <p class="text-stone-600 leading-relaxed italic">
+                            没有精致的餐厅，只有海边的小摊。
+                            但那种自由的感觉，却胜过这世上所有的繁华。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 【终章：致未来的信】 -->
+        <section class="h-screen flex items-center justify-center p-6">
+            <div class="max-w-2xl w-full border border-stone-200 p-12 bg-white relative">
+                <div class="absolute top-0 right-10 -translate-y-1/2 w-20 h-20 bg-stone-800 rounded-sm flex items-center justify-center text-white text-xs text-center p-2">POSTAGE PAID<br>LOVE</div>
+                <div class="space-y-8">
+                    <p class="text-xl italic">亲爱的：</p>
+                    <p class="leading-[2.5] text-lg">
+                        这一路走来，1500 公里不仅仅是路程，更是一段关于勇气的证明。
+                        “傍晚的光线金黄而辽远，
+四月的清爽如此柔情。
+‌你迟到了许多年，可我依然为你的到来而高兴。‌
+请来坐到我的身边，用你快乐的眼睛细看：
+这本蓝色的练习册——
+上面写满我少年的诗篇。‌‌”
+                        未来还很长，我们不数公里，只数日子。
+                    </p>
+                    <p class="text-right text-2xl handwriting mt-12">—— 永远。 </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // 1. 初始化丝滑滚动
+        const lenis = new Lenis({ duration: 1.5, lerp: 0.1 });
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+
+        // 2. 动画核心
+        gsap.registerPlugin(ScrollTrigger);
+
+        // 顶端进度条
+        gsap.to(".progress-bar", {
+            width: "100%",
+            scrollTrigger: { scrub: 0.3 }
+        });
+
+        // 序幕动画
+        gsap.to("#hero-title", { opacity: 1, y: -20, duration: 2, delay: 0.5 });
+        gsap.to("#hero-meta", { opacity: 1, duration: 2, delay: 1 });
+
+        // 第一章：文字逐行升起
+        gsap.utils.toArray('.stagger-text').forEach((text, i) => {
+            gsap.to(text, {
+                opacity: 1, y: 0, duration: 1.5, delay: i * 0.3,
+                scrollTrigger: { trigger: text, start: "top 90%" }
+            });
+        });
+
+        // 第二章：关键——横向滚动效果
+        const horizontalWrapper = document.querySelector(".horizontal-scroll-wrapper");
+        gsap.to(horizontalWrapper, {
+            x: "-300vw", // 滚动三个屏幕的宽度
+            ease: "none",
+            scrollTrigger: {
+                trigger: "#horizontal-section",
+                pin: true,    // 固定住
+                scrub: 1,     // 随滚动条同步
+                end: () => "+=" + horizontalWrapper.offsetWidth
+            }
+        });
+
+        // 第三章：威海大图缩放效果
+        gsap.to("#weihai-bg", {
+            scale: 1,
+            scrollTrigger: {
+                trigger: "#weihai-bg",
+                start: "top bottom",
+                end: "bottom top",
+                scrub: true
+            }
+        });
+
+        // 第四章：碎片入场
+        gsap.utils.toArray('.fragment').forEach(f => {
+            gsap.from(f, {
+                opacity: 0, scale: 0.8, y: 100, duration: 1.5,
+                scrollTrigger: { trigger: f, start: "top 90%" }
+            });
+        });
+
+        // 背景颜色随章节变化
+        const scenes = [
+            { trigger: "main", color: "#fcfaf7" },
+            { trigger: "#horizontal-section", color: "#1a1a1a" },
+            { trigger: "#weihai-bg", color: "#f0f7ff" }
+        ];
+        scenes.forEach(s => {
+            ScrollTrigger.create({
+                trigger: s.trigger,
+                start: "top center",
+                onEnter: () => gsap.to("body", { backgroundColor: s.color }),
+                onEnterBack: () => gsap.to("body", { backgroundColor: s.color })
+            });
+        });
+    </script>
+</body>
+</html>
